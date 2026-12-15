@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pelican Case Companion - Concept Demo</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Case Companion">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#DA3925;--black:#000;--char:#575A5B;--mid:#CCCFCE;--light:#F2F2F2;--green:#5D6239;--blue:#4E8FAF;--white:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--light);color:var(--char);font-family:Roboto,Arial,sans-serif;font-size:16px;line-height:1.45}
+h1,h2,h3,.cond{font-family:'Roboto Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em;color:var(--black);margin:0;line-height:1.05}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--light);position:relative;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.top{background:var(--black);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+.top img{height:26px;display:block}
+.pill{font:700 11px 'Roboto Condensed',Arial;letter-spacing:.08em;text-transform:uppercase;color:var(--white);border:1px solid var(--red);padding:3px 8px;border-radius:99px}
+.wrap{padding:18px 16px}
+.eyebrow{font:700 12px 'Roboto Condensed',Arial;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+h1{font-size:34px;font-weight:900}
+h2{font-size:22px;font-weight:900}
+h3{font-size:17px;font-weight:700}
+.sub{margin:8px 0 14px}
+.card{background:var(--white);border:1px solid var(--mid);border-radius:10px;padding:14px;margin:12px 0}
+.tip{border-left:4px solid var(--red);font-size:14px}
+.btn{appearance:none;border:0;border-radius:8px;padding:13px 14px;font:700 15px 'Roboto Condensed',Arial;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;background:var(--red);color:var(--white);min-height:46px}
+.btn.alt{background:var(--black)}
+.btn.ghost{background:var(--white);color:var(--black);border:1px solid var(--char)}
+.btn.sm{padding:8px 10px;min-height:36px;font-size:13px}
+.btn[disabled]{opacity:.5}
+.row{display:flex;gap:8px;align-items:center}
+.grid3{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3 .full{grid-column:1/-1}
+input,select{font:16px Roboto,Arial;color:var(--black);background:var(--white);border:1px solid var(--mid);border-radius:8px;padding:9px 10px;width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid var(--red);outline-offset:1px}
+label.f{font:700 11px 'Roboto Condensed',Arial;letter-spacing:.08em;text-transform:uppercase;color:var(--char);display:block;margin-bottom:3px}
+.thumb{width:100%;max-height:220px;object-fit:cover;border-radius:8px;display:block;margin-bottom:10px;border:1px solid var(--mid)}
+.item{border-top:1px solid var(--mid);padding:10px 0}
+.item:first-child{border-top:0}
+.dims{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.x{background:none;border:0;color:var(--char);font-size:22px;padding:4px 8px;cursor:pointer}
+.conf{font:700 10px 'Roboto Condensed',Arial;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:var(--light);color:var(--char);border:1px solid var(--mid)}
+.result{background:var(--black);color:var(--mid);border-radius:10px;padding:16px;margin:12px 0}
+.result h2{color:var(--white)}
+.result .big{font:900 44px 'Roboto Condensed',Arial;color:var(--white);line-height:1}
+.result .big span{color:var(--red)}
+.bar{height:10px;background:var(--char);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:var(--red);border-radius:99px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-top:1px solid var(--char);padding:7px 0}
+.kv b{color:var(--white);font-weight:500}
+.alt-pick{border:1px solid var(--char);border-radius:8px;padding:10px;margin-top:10px;font-size:14px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--mid);border-top-color:var(--red);border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--black);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:30;border-top:2px solid var(--red)}
+.tabs>div{display:flex;width:100%;max-width:520px}
+.tab{flex:1;background:none;border:0;color:var(--mid);padding:9px 4px 8px;font:700 11px 'Roboto Condensed',Arial;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--white)}
+.tab.on svg{stroke:var(--red)}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.sum div{background:var(--black);border-radius:8px;padding:9px 4px;text-align:center}
+.sum b{display:block;font:900 22px 'Roboto Condensed',Arial;color:var(--white)}
+.sum small{font:700 10px 'Roboto Condensed',Arial;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.case{cursor:pointer}
+.case .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.chip{font:700 11px 'Roboto Condensed',Arial;letter-spacing:.08em;text-transform:uppercase;background:var(--black);color:var(--white);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.meta{font-size:13px}
+.st{border:0;border-radius:6px;padding:6px 10px;font:700 12px 'Roboto Condensed',Arial;letter-spacing:.08em;text-transform:uppercase;color:var(--white);cursor:pointer;min-width:84px}
+.st.in{background:var(--green)}.st.out{background:var(--red)}.st.service{background:var(--char)}
+.hit{border-left:4px solid var(--blue);padding-left:10px;margin:8px 0;font-size:14px}
+.back{background:none;border:0;color:var(--black);font:700 14px 'Roboto Condensed',Arial;letter-spacing:.08em;text-transform:uppercase;padding:0 0 10px;cursor:pointer}
+.idea .tag{font:700 10px 'Roboto Condensed',Arial;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:4px}
+.tag.live{background:var(--green);color:var(--white)}.tag.concept{background:var(--light);color:var(--char);border:1px solid var(--char)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--black);color:var(--white);padding:10px 16px;border-radius:8px;font-size:14px;z-index:50;border-left:4px solid var(--red);max-width:90vw}
+.note{font-size:12px;color:var(--char)}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+</style>
+<div id="app">
+  <div class="top"><img alt="Pelican" src="data:image/png;base64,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"><span class="pill">Concept demo</span></div>
+  <main id="main"></main>
+  <nav class="tabs"><div id="tabs"></div></nav>
+</div>
+<div id="toast" class="toast" hidden></div>
+<input type="file" id="fcam" accept="image/*" capture="environment" hidden>
+<input type="file" id="flib" accept="image/*" hidden>
+<input type="file" id="fver" accept="image/*" capture="environment" hidden>
+<script>
+// ---- Standalone configuration ----
+// Paste the URL of your deployed proxy (see worker.js and README.md). Leave empty to run without photo recognition.
+const API_URL='';
+// Adapter so the app code runs outside Claude. Mirrors the small interface the app uses.
+if(typeof window.claude==='undefined'){
+ window.claude={use:async name=>{
+  if(name!=='sample'||!API_URL)return null;
+  const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+  const call=async(prompt,opts={})=>{
+   const img=opts.images&&opts.images[0];
+   const resp=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,image_b64:img?await b64(img):null,media_type:'image/jpeg'})});
+   if(resp.status===429)throw{code:'rate_limited'};
+   if(!resp.ok)throw{code:'error'};
+   return (await resp.json()).text||'';
+  };
+  const s=async(p,o)=>({text:await call(p,o),truncated:false});
+  s.json=async(p,o)=>{let x=await call(p,o);x=x.replace(/^```(?:json)?\s*|\s*```$/g,'').trim();return JSON.parse(x)};
+  s.limits=async()=>({images:true});
+  return s;
+ }};
+}
+</script>
+<script>
+// ---------- Data ----------
+// Interior dimensions (inches, L x W x H, empty case). Source: pelican.com Protector listings and retailer spec charts. Verify before production use.
+const CATALOG=[
+ {m:'1120',n:'Protector 1120',d:[7.3,4.8,3.3],k:'Small'},
+ {m:'1150',n:'Protector 1150',d:[8.3,5.8,3.8],k:'Small'},
+ {m:'1400',n:'Protector 1400',d:[11.8,8.9,5.2],k:'Small'},
+ {m:'1450',n:'Protector 1450',d:[14.7,10.3,6.1],k:'Medium'},
+ {m:'1500',n:'Protector 1500',d:[16.8,11.2,6.1],k:'Medium'},
+ {m:'1520',n:'Protector 1520',d:[17.7,12.5,6.7],k:'Medium'},
+ {m:'1510',n:'Protector 1510 Carry-On',d:[19.8,11.0,7.6],k:'Carry-On'},
+ {m:'1550',n:'Protector 1550',d:[18.6,14.2,7.7],k:'Medium'},
+ {m:'1560',n:'Protector 1560',d:[19.9,15.0,9.0],k:'Large'},
+ {m:'1600',n:'Protector 1600',d:[21.5,16.5,8.0],k:'Large'},
+ {m:'1610',n:'Protector 1610',d:[21.8,16.7,10.6],k:'Large'},
+ {m:'1620',n:'Protector 1620',d:[21.5,16.4,12.6],k:'Large'},
+ {m:'1650',n:'Protector 1650',d:[28.6,17.5,10.7],k:'Large'},
+ {m:'1750',n:'Protector 1750 Long',d:[50.4,13.3,5.3],k:'Long'}
+];
+// Price, stock and links: Pelican US e-commerce feed, 12/15/2026 (Black, with foam / no foam).
+const FEED={"1120":{"f":49.95,"n":38.95,"u":"https://www.pelican.com/us/en/product/cases/protector/1120","s":true},"1150":{"f":59.95,"n":49.95,"u":"https://www.pelican.com/us/en/product/cases/protector/1150","s":true},"1400":{"f":124.95,"n":109.95,"u":"https://www.pelican.com/us/en/product/cases/protector/1400","s":true},"1450":{"f":169.95,"n":152.95,"u":"https://www.pelican.com/us/en/product/cases/protector/1450","s":true},"1500":{"f":199.95,"n":174.95,"u":"https://www.pelican.com/us/en/product/cases/protector/1500","s":true},"1520":{"f":204.95,"n":179.95,"u":"https://www.pelican.com/us/en/product/cases/protector/1520","s":true},"1510":{"f":269.95,"n":229.95,"u":"https://www.pelican.com/us/en/product/cases/carry-on-case/protector/1510","s":true},"1550":{"f":229.95,"n":194.95,"u":"https://www.pelican.com/us/en/product/cases/protector/1550","s":true},"1560":{"f":289.95,"n":249.95,"u":"https://www.pelican.com/us/en/product/cases/protector/1560","s":true},"1600":{"f":274.95,"n":229.95,"u":"https://www.pelican.com/us/en/product/cases/protector/1600","s":true},"1610":{"f":354.95,"n":299.95,"u":"https://www.pelican.com/us/en/product/cases/protector/1610","s":true},"1620":{"f":384.95,"n":319.95,"u":"https://www.pelican.com/us/en/product/cases/protector/1620","s":true},"1650":{"f":404.95,"n":339.95,"u":"https://www.pelican.com/us/en/product/cases/protector/1650","s":true},"1750":{"f":359.95,"n":329.95,"u":"https://www.pelican.com/us/en/product/cases/long-case/protector/1750","s":true}};
+CATALOG.forEach(c=>c.v=c.d[0]*c.d[1]*c.d[2]);
+const byM=m=>CATALOG.find(c=>c.m===m);
+const SAMPLE_KIT=[
+ {name:'Mirrorless camera with lens',qty:1,l:5.5,w:4,h:4,conf:'sample'},
+ {name:'70-200mm lens',qty:1,l:8,w:3.6,h:3.6,conf:'sample'},
+ {name:'Speedlight flash',qty:1,l:7,w:2.8,h:2.3,conf:'sample'},
+ {name:'Battery and card pouch',qty:1,l:5,w:3.5,h:1.5,conf:'sample'}
+];
+const IDEAS=[
+ {id:'size',t:'Photo-to-case sizing',s:'live',d:'Snap your gear. We identify it, estimate dimensions and name the Protector that fits, with room to spare.'},
+ {id:'track',t:'Multi-case asset tracking',s:'live',d:'Every item, every case. See what is in, out or in service, and search "where is my 70-200?" in one tap.'},
+ {id:'verify',t:'Photo pack check',s:'live',d:'Open the case, take one photo. We compare it to the pack list and flag what is missing before you leave.'},
+ {id:'foam',t:'Foam layout planner',s:'live',d:'Your kit becomes a Pick N\' Pluck cut map: cavities snapped to the foam grid, each cut to its own depth, with a spec ready for a custom foam tool.'},
+ {id:'air',t:'Travel-ready check',s:'concept',d:'Pack list weight and size against airline carry-on limits. Tells you if the 1510 Carry-On clears the gate.'},
+ {id:'care',t:'Care and service reminders',s:'concept',d:'O-ring and valve checks after water exposure or long storage. Lifetime Guarantee registration per case.'},
+ {id:'tag',t:'Tag and recover',s:'concept',d:'Pair a QR or NFC tag to each case. Anyone who scans a lost case reaches you, not your gear list.'},
+ {id:'team',t:'Crew and fleet view',s:'concept',d:'Shared inventory for production crews, EMS, rental houses and field teams. Who has which case, right now.'},
+ {id:'claim',t:'Insurance-ready inventory',s:'concept',d:'Item photos, serials and values exported as one clean record for claims and carnets.'},
+ {id:'kit',t:'Complete the kit',s:'concept',d:'Lid organizers, TrekPak dividers and ModPak suggested from what you actually carry.'}
+];
+// ---------- State ----------
+const KEY='pelican_demo_v1',VKEY='pelican_votes_v1';
+const uid=()=>Math.random().toString(36).slice(2,8);
+const H=3600e3;
+function seed(){const n=Date.now();return[
+ {id:uid(),name:'Field Camera Kit',model:'1510',loc:'Studio shelf B2',items:[
+  {id:uid(),name:'Mirrorless body',qty:1,value:2400,status:'in',since:n-5*H},
+  {id:uid(),name:'24-70mm f/2.8 lens',qty:1,value:1900,status:'in',since:n-5*H},
+  {id:uid(),name:'70-200mm f/2.8 lens',qty:1,value:2100,status:'out',since:n-26*H},
+  {id:uid(),name:'Speedlight flash',qty:1,value:500,status:'in',since:n-5*H},
+  {id:uid(),name:'Batteries',qty:4,value:240,status:'in',since:n-5*H}]},
+ {id:uid(),name:'Audio Rig',model:'1600',loc:'Truck, rack 2',items:[
+  {id:uid(),name:'Field recorder',qty:1,value:1200,status:'in',since:n-8*H},
+  {id:uid(),name:'Wireless lav kit',qty:2,value:1600,status:'service',since:n-48*H},
+  {id:uid(),name:'Boom pole',qty:1,value:350,status:'in',since:n-8*H}]},
+ {id:uid(),name:'Survey Drone',model:'1550',loc:'Office',items:[
+  {id:uid(),name:'Drone, folded',qty:1,value:1800,status:'in',since:n-72*H},
+  {id:uid(),name:'Controller',qty:1,value:400,status:'in',since:n-72*H},
+  {id:uid(),name:'Flight batteries',qty:3,value:360,status:'in',since:n-72*H}]}];}
+function load(k,f){try{const v=localStorage.getItem(k);if(v)return JSON.parse(v)}catch(e){}return f()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S.cases));localStorage.setItem(VKEY,JSON.stringify(S.votes))}catch(e){}}
+const S={tab:'find',cases:load(KEY,seed),votes:load(VKEY,()=>({})),open:null,q:'',newOpen:false,
+ find:{items:[],img:null,busy:false,msg:'',ref:'',note:'',src:''},verify:null,sample:null,imgOK:false,foam:{open:false,model:null}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString();
+const when=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
+// ---------- Sizing logic ----------
+const CLEAR=0.5, FILL=0.55, GAP=1.15;
+function evaluate(items){
+ const its=items.filter(i=>i.l>0&&i.w>0&&i.h>0&&i.qty>0);
+ if(!its.length)return null;
+ const need=its.reduce((a,i)=>a+i.qty*i.l*i.w*i.h*GAP,0);
+ const ok=CATALOG.filter(c=>{
+  const cd=[...c.d].sort((a,b)=>b-a);
+  const dimsOK=its.every(i=>{const d=[i.l,i.w,i.h].sort((a,b)=>b-a);return d[0]+CLEAR<=cd[0]&&d[1]+CLEAR<=cd[1]&&d[2]+CLEAR<=cd[2]});
+  return dimsOK&&need<=c.v*FILL&&foamPlan(its,c).fits}).sort((a,b)=>a.v-b.v);
+ const longest=its.reduce((a,i)=>Math.max(a,i.l,i.w,i.h),0);
+ return{need,ok,its,longest};
+}
+function resultHTML(){
+ const r=evaluate(S.find.items);
+ if(!r)return '';
+ if(!r.ok.length)return `<div class="result"><div class="eyebrow">No single match</div><h2>This load needs a split</h2><p>The combined kit or the longest item (${r.longest.toFixed(1)} in) is beyond one Protector. Split it across two cases, or talk to Pelican about a custom solution.</p></div>`;
+ const best=r.ok[0],next=r.ok[1];
+ const use=Math.min(100,Math.round(r.need/(best.v*FILL)*100));
+ const dm=c=>c.d.map(x=>x.toFixed(1)).join(' x ')+' in';
+ return `<div class="result">
+  <div class="eyebrow">Best fit</div>
+  <div class="big">${esc(best.m)}<span>.</span></div>
+  <h2 style="margin-top:6px">${esc(best.n)}</h2>
+  <div class="bar"><i style="width:${use}%"></i></div>
+  <div class="note" style="color:var(--mid)">${use}% of usable interior with foam</div>
+  <div style="margin-top:8px">
+   <div class="kv"><span>Interior</span><b>${dm(best)}</b></div>
+   <div class="kv"><span>Class</span><b>${esc(best.k)}</b></div>
+   <div class="kv"><span>Kit</span><b>${r.its.reduce((a,i)=>a+i.qty,0)} pieces</b></div>
+   ${FEED[best.m]?`<div class="kv"><span>Price (Black)</span><b>$${FEED[best.m].f.toFixed(2)} with foam &middot; $${FEED[best.m].n.toFixed(2)} empty</b></div>`:''}
+  </div>
+  ${next?`<div class="alt-pick"><b style="color:var(--white)">Room to grow:</b> ${esc(next.n)}<br>${dm(next)}. Size up if you plan to add gear.${FEED[next.m]?' From $'+FEED[next.m].n.toFixed(2)+'.':''}</div>`:''}
+  <div class="grid3" style="margin-top:14px"><button class="btn" data-act="saveCase" data-m="${best.m}">Save as my case</button>${FEED[best.m]?`<a class="btn alt" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="${FEED[best.m].u}" target="_blank" rel="noopener">View on Pelican.com</a>`:''}</div>
+  <div style="margin-top:14px">${S.foam.open?'':foamHTML(best)}</div>
+  <p class="note" style="color:var(--mid);margin:10px 0 0">Concept sizing: the case must pass a volume check and a foam layout check, with 0.25 in of foam clearance around every item. Photo estimates can be off, so edit any number above.</p>
+ </div>${S.foam.open?foamHTML(best):''}`;
+}
+
+// ---------- Foam planner (standard Pick N' Pluck: one plane, cavities cut to their own depths) ----------
+// Per model: c = cube size (in), pnp = total pluckable depth (in), lid = convolute lid foam (in). Source: Pelican product catalog foam specs.
+const PNP={"1120":{"c":0.38,"pnp":2.12,"lid":0.75,"sol":0.38},"1150":{"c":0.46,"pnp":2.5,"lid":0.75,"sol":0.5},"1400":{"c":0.5,"pnp":3.38,"lid":1.38,"sol":0.5},"1450":{"c":0.5,"pnp":3.5,"lid":1.88,"sol":0.75},"1500":{"c":0.5,"pnp":3.38,"lid":1.73,"sol":0.75},"1520":{"c":0.5,"pnp":4.0,"lid":1.75,"sol":0.75},"1510":{"c":0.75,"pnp":5.26,"lid":1.81,"sol":0.5},"1550":{"c":0.5,"pnp":5.0,"lid":1.75,"sol":0.75},"1560":{"c":0.5,"pnp":6.0,"lid":1.94,"sol":1.0},"1600":{"c":0.5,"pnp":4.76,"lid":2.0,"sol":1.0},"1610":{"c":0.5,"pnp":7.14,"lid":2.0,"sol":1.5},"1620":{"c":0.5,"pnp":9.52,"lid":2.0,"sol":1.0},"1650":{"c":0.63,"pnp":7.5,"lid":1.75,"sol":1.0}};
+const snap=(v,c)=>Math.ceil(v/c-1e-9)*c;
+const PAD=0.25, PROTRUDE=0.5;
+function packRects(pcs,L,W,gap){
+ const placed=[],left=[];let x=gap,y=gap,rowH=0;
+ for(const p of pcs){
+  let pos=null;
+  for(const [pw,ph] of [[p.w,p.h],[p.h,p.w]]){if(x+pw+gap<=L+1e-9&&y+ph+gap<=W+1e-9){pos=[x,y,pw,ph];break}}
+  if(!pos){const ny=y+rowH+gap;
+   for(const [pw,ph] of [[p.w,p.h],[p.h,p.w]]){if(gap+pw+gap<=L+1e-9&&ny+ph+gap<=W+1e-9){pos=[gap,ny,pw,ph];x=gap;y=ny;rowH=0;break}}}
+  if(!pos){left.push(p);continue}
+  placed.push({...p,x:pos[0],y:pos[1],w:pos[2],h:pos[3]});x=pos[0]+pos[2]+gap;rowH=Math.max(rowH,pos[3]);
+ }
+ return{placed,left};
+}
+function foamPlan(items,c){
+ const L=Math.max(c.d[0],c.d[1]),W=Math.min(c.d[0],c.d[1]),H=c.d[2];
+ const F=PNP[c.m]||{c:0.25,pnp:Math.max(1,H-1),lid:0.75,custom:true};
+ const cell=F.c,gap=snap(Math.max(0.5,cell),cell),limit=F.pnp+(F.custom?0:PROTRUDE);
+ const orient=(i,k)=>{const d=[i.l,i.w,i.h].sort((x,y)=>y-x);
+  const o=[[[d[0],d[1]],d[2],false],[[d[0],d[2]],d[1],true],[[d[1],d[2]],d[0],true]][k];
+  const dep=o[1]+PAD;return{w:snap(o[0][0]+PAD,cell),h:snap(o[0][1]+PAD,cell),depth:dep,cut:Math.min(dep,F.pnp),edge:o[2]}};
+ const base=[];
+ items.filter(i=>i.qty>0&&i.l>0&&i.w>0&&i.h>0).forEach(i=>{for(let k=0;k<Math.min(i.qty,12);k++)base.push({it:i,name:i.name+(i.qty>1?' '+(k+1):'')})});
+ const run=pick=>{
+  const pcs=[],tooTall=[];
+  base.forEach(b=>{const o=pick(b.it);if(!o)tooTall.push(b.name);else pcs.push({name:b.name,...o})});
+  pcs.sort((p,q)=>q.w*q.h-p.w*p.h);
+  const r=packRects(pcs,L,W,gap);
+  return{placed:r.placed,left:r.left.map(p=>p.name).concat(tooTall),fits:!r.left.length&&!tooTall.length};
+ };
+ const flat=run(it=>{const o=orient(it,0);return o.depth<=limit?o:null});
+ const edge=run(it=>{const os=[0,1,2].map(k=>orient(it,k)).filter(o=>o.depth<=limit).sort((p,q)=>p.w*p.h-q.w*q.h);return os[0]||null});
+ const best=flat.fits?flat:(edge.fits?edge:(flat.left.length<=edge.left.length?flat:edge));
+ return{L,W,H,F,cell,gap,placed:best.placed,left:best.left,fits:best.fits,edgeUsed:best.placed.some(p=>p.edge),custom:!!F.custom};
+}
+function planSVG(P){
+ const cut=P.placed.map(p=>{const chars=Math.floor(p.w/0.5),nm=p.name.length>chars?p.name.slice(0,Math.max(3,chars-1))+'.':p.name;
+  const cx=(p.x+p.w/2).toFixed(2),cy=p.y+p.h/2;
+  return `<rect x="${p.x.toFixed(2)}" y="${p.y.toFixed(2)}" width="${p.w.toFixed(2)}" height="${p.h.toFixed(2)}" rx="0.3" fill="#F2F2F2" stroke="#DA3925" stroke-width="0.12"/>
+  <text x="${cx}" y="${(cy-0.6).toFixed(2)}" font-size="0.8" text-anchor="middle" dominant-baseline="middle" fill="#000" font-family="Roboto,Arial">${esc(nm)}</text>
+  <text x="${cx}" y="${(cy+0.35).toFixed(2)}" font-size="0.65" text-anchor="middle" dominant-baseline="middle" fill="#575A5B" font-family="Roboto,Arial">${(p.w).toFixed(1)} x ${(p.h).toFixed(1)} in</text>
+  <text x="${cx}" y="${(cy+1.2).toFixed(2)}" font-size="0.65" text-anchor="middle" dominant-baseline="middle" fill="#DA3925" font-family="Roboto,Arial">${p.cut.toFixed(1)} in deep${p.edge?' (on edge)':''}</text>`}).join('');
+ return `<svg viewBox="0 0 ${P.L} ${P.W}" style="width:100%;display:block;border-radius:6px" role="img" aria-label="Top view of the foam with planned cavities"><rect width="${P.L}" height="${P.W}" rx="1" fill="#575A5B"/>${cut}</svg>`;
+}
+function foamSpec(P,c){
+ return {source:'Pelican Case Companion (concept demo)',case:{model:c.m,name:c.n,interior_in:{length:P.L,width:P.W,height:P.H}},
+  foam:{type:P.custom?'Solid foam (custom cut required)':'Pick N Pluck',cube_in:P.cell,pluck_depth_in:P.F.pnp,lid_foam_in:P.F.lid},
+  cavities:P.placed.map(p=>({item:p.name,x_in:+p.x.toFixed(2),y_in:+p.y.toFixed(2),width_in:+p.w.toFixed(2),length_in:+p.h.toFixed(2),cells:[Math.round(p.w/P.cell),Math.round(p.h/P.cell)],cut_depth_in:+p.cut.toFixed(2),orientation:p.edge?'on edge':'flat'})),
+  unplaced:P.left,fits:P.fits,note:'Estimated from photo or entered dimensions. Verify before cutting.'};
+}
+function foamHTML(best){
+ if(!S.foam.open)return `<button class="btn ghost" data-act="foamOpen" style="width:100%">Plan the foam layout</button>`;
+ const c=byM(S.foam.model||best.m);
+ const P=foamPlan(S.find.items,c);
+ let alt=null;
+ if(!P.fits)alt=CATALOG.slice().sort((a,b)=>a.v-b.v).find(x=>x.v>c.v&&foamPlan(S.find.items,x).fits);
+ const spec=JSON.stringify(foamSpec(P,c),null,1);
+ const deep=P.placed.reduce((m,p)=>Math.max(m,p.cut),0);
+ return `<div class="card" style="margin-top:12px"><div class="eyebrow">Foam planner</div><h2>Pick N' Pluck plan for the ${esc(c.m)}</h2>
+  <label class="f" style="margin-top:8px">Case</label>
+  <select data-act="foamModel">${CATALOG.map(x=>`<option value="${x.m}" ${x.m===c.m?'selected':''}>${esc(x.n)}</option>`).join('')}</select>
+  <p class="${P.fits?'ok':'bad'}" style="margin:10px 0 0">${P.fits?'Everything fits in the foam':'Does not fit in this case'}</p>
+  <p class="note" style="margin:2px 0 6px">${P.custom?'This case ships with solid foam, so this layout needs a custom cut.':`Foam: ${P.cell.toFixed(2)} in cubes, ${P.F.pnp.toFixed(1)} in to pluck, ${P.F.lid.toFixed(1)} in lid foam.`} Deepest cavity ${deep.toFixed(1)} in.${P.edgeUsed?' Some items stand on edge to fit.':''}${P.left.length?' Not placed: '+esc(P.left.join(', '))+'.':''}</p>
+  ${alt?`<p class="note">Try the ${esc(alt.n)}: it fits.</p>`:''}
+  ${planSVG(P)}
+  <p class="note">Top view. One foam plane, each cavity cut to its own depth. Sizes snap to the cube grid with 0.25 in of clearance and foam left between cavities. Items up to 0.5 in taller than the pluck depth sit into the lid foam.</p>
+  <div class="grid3" style="margin-top:10px"><button class="btn" data-act="copySpec">Copy foam spec</button>
+   <button class="btn ghost" data-act="foamClose">Close</button></div>
+  <details style="margin-top:10px"><summary class="note">Foam spec (JSON)</summary><textarea readonly id="specbox" style="width:100%;height:150px;font:12px monospace;margin-top:6px">${esc(spec)}</textarea></details>
+  <p class="note" style="margin-top:8px">Concept handoff: this spec is the kind of starting layout a custom foam tool such as Foam.Pelican.com could take in.</p></div>`;
+}
+// ---------- Views ----------
+const ICON={
+ find:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+ cases:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5h6v2M3 12h18M10 12v2h4v-2"/></svg>',
+ ideas:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>'};
+function tabsHTML(){
+ return [['find','Find a case'],['cases','My cases'],['ideas','Ideas']].map(([k,l])=>
+  `<button class="tab ${S.tab===k?'on':''}" data-act="tab" data-k="${k}">${ICON[k]}${l}</button>`).join('');
+}
+function itemRows(){
+ return S.find.items.map((it,i)=>`<div class="item">
+  <div class="row"><input data-i="${i}" data-f="name" value="${esc(it.name)}" aria-label="Item name">
+   ${it.conf&&it.conf!=='sample'?`<span class="conf">${esc(it.conf)}</span>`:''}
+   <button class="x" data-act="rmItem" data-i="${i}" aria-label="Remove">&times;</button></div>
+  <div class="dims">
+   <div><label class="f">Qty</label><input type="number" inputmode="numeric" min="1" data-i="${i}" data-f="qty" value="${it.qty}"></div>
+   <div><label class="f">L in</label><input type="number" inputmode="decimal" step="0.1" data-i="${i}" data-f="l" value="${it.l}"></div>
+   <div><label class="f">W in</label><input type="number" inputmode="decimal" step="0.1" data-i="${i}" data-f="w" value="${it.w}"></div>
+   <div><label class="f">H in</label><input type="number" inputmode="decimal" step="0.1" data-i="${i}" data-f="h" value="${it.h}"></div>
+  </div></div>`).join('');
+}
+function findView(){
+ const f=S.find;
+ return `<div class="wrap">
+  <div class="eyebrow">Case Finder</div>
+  <h1>Size the case.<br>From a photo.</h1>
+  <p class="sub">Snap your gear. We name the Protector that fits.</p>
+  <div class="card tip"><b>For scale:</b> lay a credit card or a sheet of paper next to the gear. Good light, everything in frame.</div>
+  <div class="grid3">
+   <button class="btn" data-act="cam" ${f.busy?'disabled':''}>Take photo</button>
+   <button class="btn alt" data-act="lib" ${f.busy?'disabled':''}>Upload photo</button>
+   <button class="btn ghost full" data-act="demoKit" ${f.busy?'disabled':''}>Try a sample camera kit</button>
+  </div>
+  ${S.sample===null?'<p class="note">Photo recognition is not connected in this view. The sample kit, manual entry, foam planner and tracker all still work.</p>':''}
+  ${f.busy?'<div class="card"><span class="spin"></span>Reading your gear...</div>':''}
+  ${f.msg?`<div class="card" style="border-color:var(--red)">${esc(f.msg)}</div>`:''}
+  ${f.items.length||f.img?`<div class="card">
+   ${f.img?`<img class="thumb" src="${f.img}" alt="Your photo">`:''}
+   <div class="row" style="justify-content:space-between"><h3>What we found</h3><span class="note">${esc(f.src)}</span></div>
+   ${f.ref?`<p class="note" style="margin:4px 0">Scale reference: ${esc(f.ref)}</p>`:''}
+   ${f.note?`<p class="note" style="margin:4px 0 8px">${esc(f.note)}</p>`:''}
+   <div id="items">${itemRows()}</div>
+   <button class="btn ghost sm" data-act="addItem" style="margin-top:8px">+ Add item</button>
+  </div>`:''}
+  <div id="res">${resultHTML()}</div>
+ </div>`;
+}
+function stats(){
+ let items=0,out=0,val=0;
+ S.cases.forEach(c=>c.items.forEach(i=>{items+=i.qty;if(i.status==='out')out+=i.qty;val+=(i.value||0)}));
+ return{cases:S.cases.length,items,out,val};
+}
+function searchHTML(){
+ const q=S.q.trim().toLowerCase();
+ if(!q)return '';
+ const hits=[];
+ S.cases.forEach(c=>c.items.forEach(i=>{if(i.name.toLowerCase().includes(q))hits.push([c,i])}));
+ if(!hits.length)return '<p class="note">No match in any case.</p>';
+ return hits.map(([c,i])=>`<div class="hit"><b>${esc(i.name)}</b> &middot; ${i.status==='in'?'in':i.status==='out'?'checked out':'in service'}<br>
+  <span class="meta">${esc(c.name)} (${esc(c.model)}) &middot; ${esc(c.loc||'No location')} &middot; since ${when(i.since)}</span></div>`).join('');
+}
+function casesView(){
+ if(S.open)return caseDetail();
+ const s=stats();
+ return `<div class="wrap">
+  <div class="eyebrow">Asset tracker</div>
+  <h1>Every case.<br>Every item.</h1>
+  <div class="sum"><div><b>${s.cases}</b><small>Cases</small></div><div><b>${s.items}</b><small>Items</small></div><div><b>${s.out}</b><small>Out</small></div><div><b>${money(s.val)}</b><small>Value</small></div></div>
+  <input id="q" type="search" placeholder="Find an item across all cases" value="${esc(S.q)}" aria-label="Search items">
+  <div id="hits" style="margin-top:8px">${searchHTML()}</div>
+  ${S.cases.map(c=>{const n=c.items.length,inN=c.items.filter(i=>i.status==='in').length,cat=byM(c.model);
+   return `<div class="card case" data-act="open" data-id="${c.id}">
+    <div class="hd"><div><h3>${esc(c.name)}</h3><div class="meta">${esc(c.loc||'No location set')}</div></div><span class="chip">${esc(c.model)}</span></div>
+    <div class="bar" style="background:var(--mid)"><i style="width:${n?Math.round(inN/n*100):0}%;background:var(--green)"></i></div>
+    <div class="meta">${inN} of ${n} items in case${cat?' &middot; '+esc(cat.n):''}</div></div>`}).join('')}
+  ${S.newOpen?`<div class="card"><h3>New case</h3>
+   <div class="grid3" style="margin-top:8px"><div class="full"><label class="f">Name</label><input id="ncName" placeholder="e.g. Lighting Kit"></div>
+   <div><label class="f">Model</label><select id="ncModel">${CATALOG.map(c=>`<option value="${c.m}">${c.m}</option>`).join('')}</select></div>
+   <div><label class="f">Location</label><input id="ncLoc" placeholder="Where it lives"></div>
+   <button class="btn" data-act="createCase">Create</button><button class="btn ghost" data-act="toggleNew">Cancel</button></div></div>`
+  :`<button class="btn alt" data-act="toggleNew" style="width:100%">+ New case</button>`}
+  <p class="note" style="margin-top:14px">Demo data lives on this phone only. <a href="#" data-act="reset" style="color:var(--red)">Reset demo data</a></p>
+ </div>`;
+}
+function caseDetail(){
+ const c=S.cases.find(x=>x.id===S.open);if(!c){S.open=null;return casesView()}
+ const cat=byM(c.model),n=c.items.length,inN=c.items.filter(i=>i.status==='in').length;
+ const v=S.verify&&S.verify.id===c.id?S.verify:null;
+ return `<div class="wrap">
+  <button class="back" data-act="back">&larr; All cases</button>
+  <div class="row" style="justify-content:space-between;align-items:flex-start"><h1 style="font-size:28px">${esc(c.name)}</h1><span class="chip">${esc(c.model)}</span></div>
+  <p class="meta" style="margin:6px 0">${cat?esc(cat.n)+' &middot; interior '+cat.d.join(' x ')+' in':''}<br>Tag ID: PEL-${esc(c.model)}-${esc(c.id.toUpperCase())}${FEED[c.model]?`<br><a href="${FEED[c.model].u}" target="_blank" rel="noopener" style="color:var(--red)">Reorder or view on Pelican.com</a>`:''}</p>
+  <label class="f">Location</label><input data-cf="loc" value="${esc(c.loc||'')}" placeholder="Where is this case?">
+  <div class="bar" style="background:var(--mid);margin-top:12px"><i style="width:${n?Math.round(inN/n*100):0}%;background:var(--green)"></i></div>
+  <div class="meta">${inN} of ${n} items in case</div>
+  <div class="grid3" style="margin:12px 0"><button class="btn" data-act="verify" id="vbtn">Verify with photo</button><button class="btn ghost" data-act="packAll">Mark all in case</button></div>
+  ${S.verifyBusy?'<div class="card"><span class="spin"></span>Checking your photo against the pack list...</div>':''}
+  ${S.verifyMsg?`<div class="card" style="border-color:var(--red)">${esc(S.verifyMsg)}</div>`:''}
+  ${v?`<div class="card"><h3>Pack check</h3>
+    ${v.present.map(x=>`<div class="ok">&#10003; ${esc(x)}</div>`).join('')}
+    ${v.missing.map(x=>`<div class="bad">&#10007; ${esc(x)} not seen</div>`).join('')}
+    ${v.note?`<p class="note">${esc(v.note)}</p>`:''}
+    ${v.missing.length?`<button class="btn sm" data-act="applyVerify">Mark missing items as out</button>`:''}</div>`:''}
+  <div class="card">
+   ${c.items.map(i=>`<div class="item"><div class="row" style="justify-content:space-between">
+     <div style="min-width:0"><b style="color:var(--black)">${esc(i.name)}</b>${i.qty>1?' &times;'+i.qty:''}<div class="meta">${i.value?money(i.value)+' &middot; ':''}${i.status==='in'?'in since':i.status==='out'?'out since':'service since'} ${when(i.since)}</div></div>
+     <button class="st ${i.status}" data-act="cycle" data-id="${i.id}">${i.status==='in'?'In case':i.status==='out'?'Out':'Service'}</button></div>
+    <div class="row" style="margin-top:6px"><select data-act="move" data-id="${i.id}" aria-label="Move to case"><option value="">Move to another case...</option>${S.cases.filter(x=>x.id!==c.id).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>
+     <button class="x" data-act="delItem" data-id="${i.id}" aria-label="Delete item">&times;</button></div></div>`).join('')||'<p class="meta">No items yet.</p>'}
+   <div class="grid3" style="margin-top:10px"><div class="full"><label class="f">Add item</label><input id="aiName" placeholder="Item name"></div>
+    <div><label class="f">Qty</label><input id="aiQty" type="number" inputmode="numeric" value="1" min="1"></div>
+    <div><label class="f">Value $</label><input id="aiVal" type="number" inputmode="decimal" placeholder="0"></div>
+    <button class="btn alt full" data-act="addCaseItem">Add to case</button></div>
+  </div>
+  <button class="btn ghost sm" data-act="delCase">Delete this case</button>
+ </div>`;
+}
+function ideasView(){
+ return `<div class="wrap">
+  <div class="eyebrow">Roadmap</div>
+  <h1>What else<br>earns a place</h1>
+  <p class="sub">Four are working in this demo. The rest are concepts. Tap "I'd use this" to rank them as you show the app.</p>
+  ${IDEAS.map(x=>`<div class="card idea"><div class="row" style="justify-content:space-between"><h3>${esc(x.t)}</h3><span class="tag ${x.s}">${x.s==='live'?'In this demo':'Concept'}</span></div>
+   <p style="margin:6px 0 10px">${esc(x.d)}</p>
+   <button class="btn sm ${S.votes[x.id]?'':'ghost'}" data-act="vote" data-id="${x.id}">${S.votes[x.id]?'&#10003; I\'d use this':'I\'d use this'}</button></div>`).join('')}
+  <p class="note">Votes are stored on this phone only.</p>
+ </div>`;
+}
+function render(){
+ $('main').innerHTML=S.tab==='find'?findView():S.tab==='cases'?casesView():ideasView();
+ $('tabs').innerHTML=tabsHTML();
+ window.scrollTo(0,0);
+}
+// ---------- Images and Claude ----------
+async function shrink(file,max=1280){
+ const url=URL.createObjectURL(file);
+ const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+ const sc=Math.min(1,max/Math.max(img.width,img.height));
+ const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));
+ URL.revokeObjectURL(url);
+ return{blob,url:URL.createObjectURL(blob)};
+}
+function aiErr(e){
+ if(e&&e.code==='not_granted')return 'Photo analysis needs permission. Tap the button again and allow it.';
+ if(e&&e.code==='rate_limited')return 'Too many requests. Wait a moment and try again.';
+ return 'We could not read that photo. Try better light, or use the sample kit.';
+}
+async function analyze(file){
+ const f=S.find;
+ if(!S.sample||!S.imgOK){f.msg='Photo recognition is not connected in this view. Try the sample kit, or add items by hand.';render();return}
+ f.busy=true;f.msg='';render();
+ try{
+  const {blob,url}=await shrink(file);f.img=url;
+  const r=await S.sample.json(`You size gear for protective hard cases. Look at the photo. List each distinct object that would go in a case; ignore the table, floor, background and people. For each, estimate real dimensions in inches as it would be packed, with l >= w >= h. If a reference object of known size is visible (credit card 3.37 x 2.13 in, US letter paper 11 x 8.5 in, a hand, a standard water bottle), use it for scale and name it. If none, use typical product sizes and set confidence to low. Merge identical items using qty. Maximum 12 items. Reply with JSON only: {"items":[{"name":string,"qty":integer,"l":number,"w":number,"h":number,"confidence":"high"|"medium"|"low"}],"scale_reference":string,"note":string}`,{images:[blob]});
+  f.items=(r.items||[]).slice(0,12).map(i=>({name:String(i.name||'Item'),qty:Math.max(1,parseInt(i.qty)||1),l:+(+i.l||0).toFixed(1),w:+(+i.w||0).toFixed(1),h:+(+i.h||0).toFixed(1),conf:i.confidence||'low'}));
+  S.foam.model=null;f.ref=r.scale_reference||'';f.note=r.note||'';f.src='From your photo';
+  if(!f.items.length)f.msg='We did not find any gear in that photo. Try again closer, with the gear laid out.';
+ }catch(e){f.msg=aiErr(e)}
+ f.busy=false;render();
+}
+async function verifyPhoto(file){
+ const c=S.cases.find(x=>x.id===S.open);if(!c)return;
+ if(!S.sample||!S.imgOK){S.verifyMsg='Photo check is not connected in this view.';render();return}
+ S.verifyBusy=true;S.verifyMsg='';S.verify=null;render();
+ try{
+  const {blob}=await shrink(file);
+  const list=c.items.map(i=>i.name+(i.qty>1?' x'+i.qty:'')).join('; ');
+  const r=await S.sample.json(`This is a photo of an open protective case. The pack list is: ${list}. For each pack-list item, decide whether it is visible in the photo. Be conservative: if you cannot clearly see it, mark it missing. Reply with JSON only: {"present":[string],"missing":[string],"note":string}. Use the exact pack-list names.`,{images:[blob]});
+  S.verify={id:c.id,present:(r.present||[]).map(String),missing:(r.missing||[]).map(String),note:r.note||''};
+ }catch(e){S.verifyMsg=aiErr(e)}
+ S.verifyBusy=false;render();
+}
+// ---------- Events ----------
+function setOpen(id){S.open=id;S.verify=null;S.verifyMsg='';render()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-act]');if(!t||t.tagName==='SELECT')return;
+ const a=t.dataset.act,f=S.find;
+ if(a==='tab'){S.tab=t.dataset.k;if(S.tab!=='cases')S.open=null;render()}
+ else if(a==='cam')$('fcam').click();
+ else if(a==='lib')$('flib').click();
+ else if(a==='demoKit'){S.foam.model=null;f.items=SAMPLE_KIT.map(x=>({...x}));f.img=null;f.msg='';f.ref='';f.note='Sample kit. Edit any number to see the recommendation change.';f.src='Sample';render()}
+ else if(a==='rmItem'){f.items.splice(+t.dataset.i,1);render()}
+ else if(a==='addItem'){f.items.push({name:'New item',qty:1,l:6,w:4,h:3,conf:'sample'});render()}
+ else if(a==='saveCase'){const m=t.dataset.m,cs=byM(m);
+  S.cases.unshift({id:uid(),name:'New '+m+' case',model:m,loc:'',items:f.items.filter(i=>i.qty>0).map(i=>({id:uid(),name:i.name,qty:i.qty,value:0,status:'in',since:Date.now()}))});
+  save();S.tab='cases';S.open=S.cases[0].id;render();toast('Saved. Rename it and add values.')}
+ else if(a==='foamOpen'){S.foam.open=true;$('res').innerHTML=resultHTML()}
+ else if(a==='foamClose'){S.foam.open=false;$('res').innerHTML=resultHTML()}
+ else if(a==='copySpec'){const b=$('specbox');const txt=b?b.value:'';
+  try{navigator.clipboard.writeText(txt).then(()=>toast('Foam spec copied'),()=>toast('Open "Foam spec" and copy from the box'))}catch(err){toast('Open "Foam spec" and copy from the box')}}
+ else if(a==='open')setOpen(t.dataset.id);
+ else if(a==='back')setOpen(null);
+ else if(a==='toggleNew'){S.newOpen=!S.newOpen;render()}
+ else if(a==='createCase'){const n=$('ncName').value.trim()||'Untitled case';S.cases.unshift({id:uid(),name:n,model:$('ncModel').value,loc:$('ncLoc').value.trim(),items:[]});S.newOpen=false;save();setOpen(S.cases[0].id)}
+ else if(a==='cycle'){const c=S.cases.find(x=>x.id===S.open),i=c.items.find(x=>x.id===t.dataset.id);i.status={in:'out',out:'service',service:'in'}[i.status];i.since=Date.now();save();render()}
+ else if(a==='delItem'){const c=S.cases.find(x=>x.id===S.open);c.items=c.items.filter(x=>x.id!==t.dataset.id);save();render()}
+ else if(a==='addCaseItem'){const c=S.cases.find(x=>x.id===S.open),n=$('aiName').value.trim();if(!n){toast('Name the item first');return}
+  c.items.push({id:uid(),name:n,qty:Math.max(1,parseInt($('aiQty').value)||1),value:+$('aiVal').value||0,status:'in',since:Date.now()});save();render()}
+ else if(a==='packAll'){const c=S.cases.find(x=>x.id===S.open);c.items.forEach(i=>{if(i.status!=='in'){i.status='in';i.since=Date.now()}});save();render();toast('Everything marked in case')}
+ else if(a==='delCase'){S.cases=S.cases.filter(x=>x.id!==S.open);save();setOpen(null)}
+ else if(a==='verify')$('fver').click();
+ else if(a==='applyVerify'){const c=S.cases.find(x=>x.id===S.open),v=S.verify;
+  c.items.forEach(i=>{if(v.missing.some(m=>m.toLowerCase().startsWith(i.name.toLowerCase().slice(0,12)))){i.status='out';i.since=Date.now()}});save();S.verify=null;render();toast('Missing items marked out')}
+ else if(a==='vote'){S.votes[t.dataset.id]=!S.votes[t.dataset.id];save();render();window.scrollTo(0,window.scrollY)}
+ else if(a==='reset'){e.preventDefault();S.cases=seed();S.votes={};S.open=null;save();render();toast('Demo data reset')}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.act==='foamModel'){S.foam.model=t.value;$('res').innerHTML=resultHTML();return}
+ if(t.dataset.act==='move'&&t.value){const c=S.cases.find(x=>x.id===S.open),to=S.cases.find(x=>x.id===t.value),i=c.items.find(x=>x.id===t.dataset.id);
+  c.items=c.items.filter(x=>x!==i);i.since=Date.now();to.items.push(i);save();render();toast('Moved to '+to.name)}
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.f){const it=S.find.items[+t.dataset.i],f=t.dataset.f;it[f]=f==='name'?t.value:(f==='qty'?Math.max(0,parseInt(t.value)||0):parseFloat(t.value)||0);$('res').innerHTML=resultHTML()}
+ else if(t.id==='q'){S.q=t.value;$('hits').innerHTML=searchHTML()}
+ else if(t.dataset.cf){const c=S.cases.find(x=>x.id===S.open);c[t.dataset.cf]=t.value;save()}
+});
+$('fcam').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)analyze(f)});
+$('flib').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)analyze(f)});
+$('fver').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)verifyPhoto(f)});
+render();
+(async()=>{try{const s=await claude.use('sample');if(s){S.sample=s;try{S.imgOK=!!(await s.limits()).images}catch(e){}
+ if(S.tab==='find'&&!S.find.busy){const sc=window.scrollY;render();window.scrollTo(0,sc)}}}catch(e){}})();
+</script>
+</body>
+</html>
